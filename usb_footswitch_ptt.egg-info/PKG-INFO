@@ -1,0 +1,78 @@
+Metadata-Version: 2.4
+Name: usb-footswitch-ptt
+Version: 0.1.0
+Summary: Linux systemd user daemon for USB footswitch PTT control of rigctld
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: evdev>=1.6.0
+Requires-Dist: pyudev>=0.24.0
+
+# usb-footswitch-ptt
+
+A Linux systemd user daemon that listens for a global keyboard shortcut (by default `ctrl+shift+alt+space`) and sends Push-To-Talk (PTT) `ON` / `OFF` commands to `rigctld` over TCP.
+
+## Features
+
+- **X11 and Wayland compatible**: Uses Linux kernel input events via `evdev`, working across all display servers, desktops, consoles, and screen locks.
+- **USB Hotplug support**: Automatically detects newly plugged USB footswitches using `pyudev`.
+- **YAML Configuration**: Clean human-readable YAML config stored in `~/.config/usb-footswitch-ptt/config.yaml`.
+- **Systemd Integration**: Built-in management commands to install, enable, status, and uninstall the systemd user daemon.
+- **Interactive Test Mode**: `--test` mode to inspect keypress events and PTT triggers in real-time.
+
+## Prerequisites
+
+Your user must be a member of the `input` group to read `/dev/input/event*` devices without root privileges:
+
+```bash
+sudo usermod -aG input $USER
+```
+*(Log out and log back in for group changes to take effect).*
+
+## Installation
+
+Install in editable or user mode:
+
+```bash
+pip install --user .
+```
+
+To install and start the systemd user service:
+
+```bash
+usb-footswitch-ptt --install-service
+```
+
+To check service status:
+
+```bash
+systemctl --user status usb-footswitch-ptt.service
+```
+
+## Configuration
+
+The default configuration file is generated automatically at `~/.config/usb-footswitch-ptt/config.yaml`:
+
+```yaml
+rigctld:
+  host: "localhost"
+  port: 4532
+  timeout: 2.0
+  ptt_on_command: "T 1\n"
+  ptt_off_command: "T 0\n"
+
+shortcut:
+  keys: "ctrl+shift+alt+space"
+
+device:
+  device_path: null
+  device_name: null
+  grab: false
+
+logging:
+  level: "INFO"
+```
+
+## License
+
+MIT

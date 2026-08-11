@@ -1,0 +1,2 @@
+[console_scripts]
+usb-footswitch-ptt = usb_footswitch_ptt.cli:main
