@@ -122,6 +122,10 @@ device:
   device_name: "FootSwitch"
 ```
 
+### Programming USB Footswitches
+
+Cheap USB footswitches (such as PCsensor / FootSwitch devices) emulate standard USB HID keyboards. On Linux, these devices can be programmed to send your desired key combination (e.g., `Ctrl+Shift+Alt+Space`) using the open-source [footswitch utility](https://github.com/rgerganov/footswitch).
+
 ### Applying Configuration Changes
 
 After modifying `~/.config/usb-footswitch-ptt/config.yaml`, restart the systemd user daemon for the new settings to take effect:
